@@ -1,73 +1,129 @@
 import React, { useState } from 'react'
 import { NavLink } from 'react-router-dom'
-import logo from '../assets/program.png'
+import Logo from './Logo'
+
+const NAV_ITEMS = [
+  { to: '/', label: 'Home' },
+  { to: '/about', label: 'About' },
+  { to: '/projects', label: 'Projects' },
+  { to: '/journey', label: 'Journey' },
+]
+
+const linkClass = ({ isActive }) =>
+  `text-sm transition-colors duration-200 ${
+    isActive ? 'text-[var(--ink)]' : 'text-[var(--muted)] hover:text-[var(--ink)]'
+  }`
 
 const Header = () => {
   const [open, setOpen] = useState(false)
 
-  const linkClass = ({ isActive }) =>
-    `px-5 py-2 rounded-xl border border-dashed border-blue-400 text-sm md:text-base transition 
-     ${isActive ? 'text-blue-400 font-medium border-none' : 'hover:bg-blue-400/10'}`
-
   return (
-    <header className="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-[#040d24]/40 border-b border-gray-500">
-      <nav className="flex justify-between items-center px-4 md:px-6 py-3">
-
-        {/* Logo */}
-        <div className="flex items-center gap-2">
-          <img src={logo} alt="logo" className="w-6 h-6" />
-          <h2 className="text-blue-400 text-lg md:text-xl font-normal">
+    <header className="fixed top-4 left-4 right-4 z-[110] flex justify-center">
+      <div
+        className="w-full max-w-6xl flex items-center justify-between gap-4 px-4 md:px-6 py-3 rounded-2xl"
+        style={{
+          background: 'rgba(18,24,31,0.85)',
+          backdropFilter: 'blur(10px)',
+          border: '1px solid var(--line)',
+          boxShadow: '0 8px 30px rgba(0,0,0,0.35)',
+        }}
+      >
+        {/* Wordmark */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <Logo size={20} />
+          <h2 className="display text-base md:text-lg" style={{ color: 'var(--ink)', fontWeight: 500 }}>
             The Ethereal Architect
           </h2>
         </div>
 
-        {/* Desktop Menu */}
-        <ul className="hidden md:flex gap-6">
-          <li><NavLink to="/" className={linkClass}>Home</NavLink></li>
-          <li><NavLink to="/about" className={linkClass}>About</NavLink></li>
-          <li><NavLink to="/contact" className={linkClass}>Contact</NavLink></li>
-          <li><NavLink to="/projects" className={linkClass}>Projects</NavLink></li>
-          <li><NavLink to="/journey" className={linkClass}>Journey</NavLink></li>
+        {/* Desktop nav */}
+        <ul className="hidden md:flex items-center gap-7">
+          {NAV_ITEMS.map(({ to, label }) => (
+            <li key={to}>
+              <NavLink to={to} className={linkClass} end={to === '/'}>
+                {label}
+              </NavLink>
+            </li>
+          ))}
         </ul>
 
-        {/* Mobile Toggle */}
+        {/* Desktop CTAs */}
+        <div className="hidden md:flex items-center gap-3 shrink-0">
+          <a
+            href="https://github.com/siyadtwerhill"
+            target="_blank"
+            rel="noreferrer"
+            className="px-4 py-2 rounded-lg text-sm transition-colors duration-200"
+            style={{ border: '1px solid var(--line)', color: 'var(--ink)' }}
+          >
+            GitHub
+          </a>
+          <NavLink
+            to="/contact"
+            className="px-4 py-2 rounded-lg text-sm font-medium transition-opacity duration-200 hover:opacity-90"
+            style={{ background: 'var(--brass)', color: 'var(--bg)' }}
+          >
+            Start a Project
+          </NavLink>
+        </div>
+
+        {/* Mobile toggle */}
         <button
           onClick={() => setOpen(!open)}
-          className="md:hidden text-blue-400 text-2xl"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          className="md:hidden flex items-center justify-center w-8 h-8 shrink-0"
         >
-          {open ? "✕" : "☰"}
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            {open ? (
+              <>
+                <line x1="2" y1="2" x2="16" y2="16" stroke="var(--ink)" strokeWidth="1.5" strokeLinecap="round" />
+                <line x1="16" y1="2" x2="2" y2="16" stroke="var(--ink)" strokeWidth="1.5" strokeLinecap="round" />
+              </>
+            ) : (
+              <>
+                <line x1="1" y1="4" x2="17" y2="4" stroke="var(--ink)" strokeWidth="1.5" strokeLinecap="round" />
+                <line x1="1" y1="9" x2="17" y2="9" stroke="var(--ink)" strokeWidth="1.5" strokeLinecap="round" />
+                <line x1="1" y1="14" x2="17" y2="14" stroke="var(--ink)" strokeWidth="1.5" strokeLinecap="round" />
+              </>
+            )}
+          </svg>
         </button>
-      </nav>
+      </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile menu — its own floating panel beneath the bar */}
       <div
-        className={`md:hidden absolute top-full left-0 w-full bg-[#030a1b] transition-all duration-300 
-        ${open ? 'translate-y-0 opacity-100' : '-translate-y-10 opacity-0 pointer-events-none'}`}
+        className={`md:hidden absolute top-full mt-2 left-0 right-0 rounded-2xl transition-all duration-300
+        ${open ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0 pointer-events-none'}`}
+        style={{
+          background: 'rgba(18,24,31,0.95)',
+          border: '1px solid var(--line)',
+        }}
       >
-        <ul className="flex flex-col items-center gap-4 py-6">
-          <li>
-            <NavLink to="/" className={linkClass} onClick={() => setOpen(false)}>
-              Home
-            </NavLink>
-          </li>
-          <li>
-            <NavLink to="/about" className={linkClass} onClick={() => setOpen(false)}>
-              About
-            </NavLink>
-          </li>
-          <li>
-            <NavLink to="/contact" className={linkClass} onClick={() => setOpen(false)}>
-              Contact
-            </NavLink>
-          </li>
-          <li>
-            <NavLink to="/projects" className={linkClass} onClick={() => setOpen(false)}>
-              Projects
-            </NavLink>
-          </li>
-          <li>
-            <NavLink to="/journey" className={linkClass} onClick={() => setOpen(false)}>
-              Journey
+        <ul className="flex flex-col items-center gap-5 py-7">
+          {NAV_ITEMS.map(({ to, label }) => (
+            <li key={to}>
+              <NavLink to={to} end={to === '/'} className={linkClass} onClick={() => setOpen(false)}>
+                {label}
+              </NavLink>
+            </li>
+          ))}
+          <li className="flex flex-col gap-3 w-40 pt-2">
+            <a
+              href="https://github.com/siyadtwerhill"
+              target="_blank"
+              rel="noreferrer"
+              className="text-center px-4 py-2 rounded-lg text-sm"
+              style={{ border: '1px solid var(--line)', color: 'var(--ink)' }}
+            >
+              GitHub
+            </a>
+            <NavLink
+              to="/contact"
+              onClick={() => setOpen(false)}
+              className="text-center px-4 py-2 rounded-lg text-sm font-medium"
+              style={{ background: 'var(--brass)', color: 'var(--bg)' }}
+            >
+              Start a Project
             </NavLink>
           </li>
         </ul>

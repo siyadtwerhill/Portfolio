@@ -1,22 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
 @layer base {
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-  
-    html, body, #root {
-      width: 100%;
-      height: 100%;
-    }
-  
-    body {
-      @apply bg-[#030a1b] text-white font-sans leading-relaxed;
-    }
-  
-    a {
-      @apply no-underline text-inherit;
-    }
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
   }
+
+  html, body, #root {
+    width: 100%;
+    height: 100%;
+  }
+
+  :root {
+    /* ── Blueprint-architect palette ── */
+    --bg: #0b0f14;         /* graphite base, cooler than a generic navy */
+    --panel: #12181f;      /* card / sheet surface */
+    --line: #26313b;       /* hairline border — replaces soft drop-shadows */
+    --ink: #e7ecef;        /* primary text — warm off-white, not pure white */
+    --muted: #7c8792;      /* secondary text */
+    --blueprint: #8fd8ff;  /* cyan line accent — structure, links, active states */
+    --brass: #c9a05a;      /* warm accent — spend once per page, not everywhere */
+
+    --font-display: 'Fraunces', serif;
+    --font-body: 'IBM Plex Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, .display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+}
+
+@layer components {
+  /* A "drawing sheet" panel: hairline frame instead of shadow + blur soup */
+  .sheet {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    position: relative;
+  }
+
+  /* Small corner registration marks, like a cropped blueprint sheet */
+  .sheet::before,
+  .sheet::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--blueprint);
+    opacity: 0.6;
+  }
+  .sheet::before {
+    top: -1px;
+    left: -1px;
+    border-right: none;
+    border-bottom: none;
+  }
+  .sheet::after {
+    bottom: -1px;
+    right: -1px;
+    border-left: none;
+    border-top: none;
+  }
+
+  /* Annotation label — replaces tracked-out ALL-CAPS eyebrows */
+  .annotation {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--blueprint);
+    letter-spacing: 0.02em;
+  }
+}

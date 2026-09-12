@@ -36,7 +36,6 @@ const contacts = [
     bg: "rgba(56,189,248,0.1)",
     border: "rgba(56,189,248,0.2)",
   },
-  
   {
     id: "github",
     label: "GitHub",
@@ -53,15 +52,25 @@ const contacts = [
   },
 ];
 
+const PROJECT_TYPES = ["Web App / Internal Tool", "E-commerce Platform", "HR / Business System", "Something else"];
+const BUDGET_RANGES = ["Not sure yet", "Under 1,000,000 MMK", "1,000,000 – 5,000,000 MMK", "5,000,000 – 15,000,000 MMK", "15,000,000+ MMK"];
+const TIMELINES = ["ASAP", "1–3 months", "3+ months", "Flexible"];
+
 // ── COMPONENT ─────────────────────────────────────────────────────────────────
 const Contact = () => {
   const heroRef = useRef(null);
   const cardsRef = useRef(null);
   const formRef = useRef(null);
 
-  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    projectType: PROJECT_TYPES[0],
+    budget: BUDGET_RANGES[0],
+    timeline: TIMELINES[0],
+    message: "",
+  });
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
-  const [focused, setFocused] = useState(null);
 
   // ── ON-LOAD HERO ANIMATIONS ────────────────────────────────────────────────
   useEffect(() => {
@@ -80,19 +89,16 @@ const Contact = () => {
   // ── SCROLL TRIGGER ANIMATIONS ──────────────────────────────────────────────
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // contact cards stagger in
       gsap.from(".contact-card", {
         scrollTrigger: { trigger: ".contact-card", start: "top 88%" },
         y: 50, opacity: 0, duration: 0.7, stagger: 0.12, ease: "power3.out",
       });
 
-      // form slides up
       gsap.from(".form-wrap", {
         scrollTrigger: { trigger: ".form-wrap", start: "top 88%" },
         y: 60, opacity: 0, duration: 0.8, ease: "power3.out",
       });
 
-      // form fields stagger
       gsap.from(".form-field", {
         scrollTrigger: { trigger: ".form-field", start: "top 90%" },
         y: 20, opacity: 0, duration: 0.5, stagger: 0.1, ease: "power3.out", delay: 0.2,
@@ -125,14 +131,19 @@ const Contact = () => {
         to_email: "siyadtwerhill@gmail.com",
         from_name: form.name,
         from_email: form.email,
-        subject: form.subject || "New Message",
+        project_type: form.projectType,
+        budget: form.budget,
+        timeline: form.timeline,
         message: form.message,
       },
       "zjk-v-VzdrEkuQNS9"
     )
     .then(() => {
       setStatus("sent");
-      setForm({ name: "", email: "", subject: "", message: "" });
+      setForm({
+        name: "", email: "", projectType: PROJECT_TYPES[0],
+        budget: BUDGET_RANGES[0], timeline: TIMELINES[0], message: "",
+      });
 
       gsap.from(".success-msg", { y: 16, opacity: 0, duration: 0.5 });
     })
@@ -171,6 +182,20 @@ const Contact = () => {
         }
         .contact-input:hover:not(:focus) {
           border-color: rgba(255,255,255,0.15);
+        }
+
+        select.contact-input {
+          appearance: none;
+          -webkit-appearance: none;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23ffffff66' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+          background-repeat: no-repeat;
+          background-position: right 14px center;
+          padding-right: 36px;
+          cursor: pointer;
+        }
+        select.contact-input option {
+          background: #0b1428;
+          color: #fff;
         }
 
         .submit-btn {
@@ -217,7 +242,7 @@ const Contact = () => {
           <div className="contact-badge inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gray-700 bg-gray-800/30 mb-8">
             <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
             <span className="text-[10px] uppercase tracking-[0.2em] font-medium text-gray-300">
-              Available for work
+              Taking on new projects
             </span>
           </div>
 
@@ -246,8 +271,8 @@ const Contact = () => {
 
           {/* Subheading */}
           <p className="contact-sub text-gray-400 text-lg md:text-xl max-w-xl leading-relaxed mb-8">
-            Have a project in mind or just want to say hi? My inbox is always open —
-            I'll get back to you within 24 hours.
+            Tell me about your project below — type, budget range, and timeline. The more you share here,
+            the faster I can tell you if it's a fit, no discovery call required to get started.
           </p>
 
           {/* Divider */}
@@ -296,7 +321,6 @@ const Contact = () => {
                       cursor: "pointer",
                     }}
                   >
-                    {/* Icon */}
                     <div
                       style={{
                         width: 42, height: 42, borderRadius: 12,
@@ -308,7 +332,6 @@ const Contact = () => {
                       {c.icon}
                     </div>
 
-                    {/* Label + value */}
                     <div>
                       <div style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", textTransform: "uppercase", letterSpacing: "0.12em", fontWeight: 600, marginBottom: 4 }}>
                         {c.label}
@@ -318,7 +341,6 @@ const Contact = () => {
                       </div>
                     </div>
 
-                    {/* Arrow */}
                     <div style={{ marginTop: "auto", display: "flex", justifyContent: "flex-end" }}>
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={c.color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.6 }}>
                         <path d="M7 17L17 7M17 7H7M17 7v10"/>
@@ -328,7 +350,7 @@ const Contact = () => {
                 ))}
               </div>
 
-              {/* Availability note */}
+              {/* Availability note — sets the expectation up front, no call needed */}
               <div
                 style={{
                   marginTop: 24,
@@ -343,16 +365,16 @@ const Contact = () => {
               >
                 <div style={{ width: 8, height: 8, borderRadius: "50%", background: "#34d399", flexShrink: 0, boxShadow: "0 0 8px rgba(52,211,153,0.6)" }} />
                 <p style={{ fontSize: 13, color: "rgba(255,255,255,0.55)", lineHeight: 1.6, margin: 0 }}>
-                  Currently <span style={{ color: "#34d399", fontWeight: 700 }}>open for freelance</span> and full-time opportunities.
-                  Response time is usually within a day.
+                  <span style={{ color: "#34d399", fontWeight: 700 }}>Currently taking on freelance projects.</span>{" "}
+                  I reply within 24 hours with next steps — no sales call needed to get a first response.
                 </p>
               </div>
             </div>
 
-            {/* RIGHT — Contact form */}
+            {/* RIGHT — Project brief form */}
             <div ref={formRef}>
               <p className="text-xs uppercase tracking-[0.2em] text-gray-500 font-semibold mb-6">
-                Send a message
+                Send a project brief
               </p>
 
               <div
@@ -381,9 +403,9 @@ const Contact = () => {
                         <polyline points="20 6 9 17 4 12"/>
                       </svg>
                     </div>
-                    <h3 style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>Message sent!</h3>
+                    <h3 style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>Brief received!</h3>
                     <p style={{ color: "rgba(255,255,255,0.45)", fontSize: 14 }}>
-                      Thanks for reaching out. I'll get back to you soon.
+                      I'll review it and get back to you within 24 hours — with a real answer, not a call request.
                     </p>
                     <button
                       style={{ marginTop: 24, background: "none", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 10, padding: "8px 20px", color: "rgba(255,255,255,0.5)", fontSize: 13, cursor: "pointer", fontFamily: "'Syne', sans-serif" }}
@@ -408,8 +430,6 @@ const Contact = () => {
                           placeholder="John Doe"
                           value={form.name}
                           onChange={handleChange}
-                          onFocus={() => setFocused("name")}
-                          onBlur={() => setFocused(null)}
                           required
                         />
                       </div>
@@ -424,49 +444,57 @@ const Contact = () => {
                           placeholder="john@example.com"
                           value={form.email}
                           onChange={handleChange}
-                          onFocus={() => setFocused("email")}
-                          onBlur={() => setFocused(null)}
                           required
                         />
                       </div>
                     </div>
 
-                    {/* Subject */}
+                    {/* Project type + Budget row — this is what lets a client self-qualify */}
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                      <div className="form-field" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                        <label style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", textTransform: "uppercase", letterSpacing: "0.12em", fontWeight: 600 }}>
+                          Project Type
+                        </label>
+                        <select className="contact-input" name="projectType" value={form.projectType} onChange={handleChange}>
+                          {PROJECT_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
+                        </select>
+                      </div>
+                      <div className="form-field" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                        <label style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", textTransform: "uppercase", letterSpacing: "0.12em", fontWeight: 600 }}>
+                          Budget Range (MMK)
+                        </label>
+                        <select className="contact-input" name="budget" value={form.budget} onChange={handleChange}>
+                          {BUDGET_RANGES.map((b) => <option key={b} value={b}>{b}</option>)}
+                        </select>
+                      </div>
+                    </div>
+
+                    {/* Timeline */}
                     <div className="form-field" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                       <label style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", textTransform: "uppercase", letterSpacing: "0.12em", fontWeight: 600 }}>
-                        Subject
+                        Timeline
                       </label>
-                      <input
-                        className="contact-input"
-                        type="text"
-                        name="subject"
-                        placeholder="Project inquiry, collaboration..."
-                        value={form.subject}
-                        onChange={handleChange}
-                        onFocus={() => setFocused("subject")}
-                        onBlur={() => setFocused(null)}
-                      />
+                      <select className="contact-input" name="timeline" value={form.timeline} onChange={handleChange}>
+                        {TIMELINES.map((t) => <option key={t} value={t}>{t}</option>)}
+                      </select>
                     </div>
 
                     {/* Message */}
                     <div className="form-field" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                       <label style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", textTransform: "uppercase", letterSpacing: "0.12em", fontWeight: 600 }}>
-                        Message <span style={{ color: "#f87171" }}>*</span>
+                        Project Details <span style={{ color: "#f87171" }}>*</span>
                       </label>
                       <textarea
                         className="contact-input"
                         name="message"
                         rows={5}
-                        placeholder="Tell me about your project or just say hello..."
+                        placeholder="What are you trying to build? What problem does it solve for your business or your customers?"
                         value={form.message}
                         onChange={handleChange}
-                        onFocus={() => setFocused("message")}
-                        onBlur={() => setFocused(null)}
                         required
                       />
                     </div>
 
-                    {/* Character count */}
                     <div style={{ display: "flex", justifyContent: "flex-end" }}>
                       <span style={{ fontSize: 11, color: "rgba(255,255,255,0.25)" }}>
                         {form.message.length} characters
@@ -492,7 +520,7 @@ const Contact = () => {
                           </span>
                         ) : (
                           <span style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 10 }}>
-                            Send Message
+                            Send Project Brief
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                               <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
                             </svg>
@@ -513,7 +541,6 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* Spin keyframe for loading spinner */}
       <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
     </div>
   );

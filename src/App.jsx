@@ -8,29 +8,35 @@ import Footer from './components/Footer'
 import Background from './components/Background'
 import Journey from './pages/Journey'
 import EcommerceDetail from './pages/Ecommercedetail'
+import SmoothScroll from '/src/components/SmoothScroll'
+import PageTransition from '/src/components/PageTransition'
 
 function App() {
   return (
-    <div style={{ position: "relative", minHeight: "100vh" }}>
+    <SmoothScroll>
+      <div style={{ position: "relative", minHeight: "100vh" }}>
 
-      {/* Fixed behind everything — persists across all page navigations */}
-      <Background />
+        {/* Fixed behind everything — persists across all page navigations */}
+        <Background />
 
-      {/* All page content sits above the background */}
-      <div style={{ position: "relative", zIndex: 1 }}>
-        <Header />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path='/journey' element={<Journey />}/>
-          <Route path='/e-commerce' element={<EcommerceDetail/>}/>
-        </Routes>
-        <Footer />
+        {/* All page content sits above the background */}
+        <div style={{ position: "relative", zIndex: 1 }}>
+          <Header />
+          <PageTransition>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path='/journey' element={<Journey />}/>
+              <Route path='/e-commerce' element={<EcommerceDetail/>}/>
+            </Routes>
+          </PageTransition>
+          <Footer />
+        </div>
+
       </div>
-
-    </div>
+    </SmoothScroll>
   )
 }
 

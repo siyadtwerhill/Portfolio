@@ -94,6 +94,23 @@ const journey = [
   {
     id: 6,
     step: "06",
+    title: "ProHR — Production HR Platform",
+    color: "#22d3ee",           // cyan
+    colorClass: "text-cyan-400",
+    borderClass: "border-cyan-400/40",
+    bgClass: "bg-cyan-400/10",
+    dotClass: "bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.8)]",
+    lineClass: "from-cyan-400/60",
+    tags: ["ProHR", "Multi-tenant SaaS", "Laravel", "Production"],
+    tagClass: "text-cyan-400 bg-cyan-400/10 border-cyan-400/25",
+    description:
+      "Four months building ProHR in production — a multi-tenant HR management system for Myanmar businesses. Worked across approval workflows, geo-fencing, attendance rules, and notification systems, spanning a company-admin panel, mobile employee self-service, and a bilingual public site.",
+    side: "right",
+    mockType: "browser",
+  },
+  {
+    id: 7,
+    step: "07",
     title: "DSA & System Design",
     color: "#a78bfa",           // violet — current
     colorClass: "text-violet-400",
@@ -105,7 +122,7 @@ const journey = [
     tagClass: "text-violet-400 bg-violet-400/10 border-violet-400/25",
     description:
       "Currently sharpening problem-solving and architectural thinking. Studying Data Structures & Algorithms to crack complex problems efficiently, alongside System Design principles to architect scalable, distributed real-world applications.",
-    side: "right",
+    side: "left",
     mockType: "graph",
     current: true,
   },
@@ -203,7 +220,7 @@ const MockBrowser = () => (
 
 const MockGraph = () => (
   <div className="w-full h-full flex items-center justify-center relative overflow-hidden"
-    style={{ background:"linear-gradient(135deg,#0f0a1e,#1a0f2e)" }}>
+    style={{ background: "linear-gradient(135deg,#0f0a1e,#1a0f2e)" }}>
     {/* nodes */}
     {[[50,50],[25,30],[75,30],[15,60],[85,60],[40,75],[60,75],[50,15]].map(([x,y],i)=>(
       <div key={i} className="absolute rounded-full"
