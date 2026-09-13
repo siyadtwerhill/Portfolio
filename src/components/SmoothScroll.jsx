@@ -23,21 +23,23 @@ const SmoothScroll = ({ children }) => {
     // window.scrollTo directly, which would fall out of sync with it.
     setLenis(lenis);
 
+    // Drive Lenis from GSAP's own ticker instead of a separate
+    // requestAnimationFrame loop. With two independent rAF loops, Lenis's
+    // scroll position and GSAP's ScrollTrigger updates can land on
+    // different frames — on a page with several active ScrollTriggers at
+    // once (like a long timeline), that drift is what makes scrolling feel
+    // like it "sticks" partway. Sharing one ticker keeps them in lockstep.
+    const update = (time) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(update);
+    gsap.ticker.lagSmoothing(0);
+
     // Keep ScrollTrigger's positions accurate as Lenis scrolls
     lenis.on("scroll", ScrollTrigger.update);
 
-    let rafId;
-    const raf = (time) => {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    };
-    rafId = requestAnimationFrame(raf);
-
-    // Let Lenis own the smoothing, not GSAP's own lag correction
-    gsap.ticker.lagSmoothing(0);
-
     return () => {
-      cancelAnimationFrame(rafId);
+      gsap.ticker.remove(update);
       lenis.destroy();
       setLenis(null);
     };

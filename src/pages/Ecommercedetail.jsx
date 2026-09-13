@@ -191,7 +191,7 @@ const EcommerceDetail = () => {
         });
       });
       gsap.from(".stat-card", {
-        scrollTrigger: { trigger: ".stats-row", start: "top 88%", once: true },
+        scrollTrigger: { trigger: ".stats-row", start: "top 88%", toggleActions: "play none none reset" },
         y: 40, opacity: 0, duration: 0.6, stagger: 0.1, ease: "power3.out",
       });
     });

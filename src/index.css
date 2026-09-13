@@ -85,4 +85,32 @@
     color: var(--blueprint);
     letter-spacing: 0.02em;
   }
+
+  /* Same corner registration marks as .sheet, but no fill — for framing a
+     section without blocking the background grid/glow behind it (e.g. Hero) */
+  .frame {
+    border: 1px solid var(--line);
+    position: relative;
+  }
+  .frame::before,
+  .frame::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--blueprint);
+    opacity: 0.7;
+  }
+  .frame::before {
+    top: -1px;
+    left: -1px;
+    border-right: none;
+    border-bottom: none;
+  }
+  .frame::after {
+    bottom: -1px;
+    right: -1px;
+    border-left: none;
+    border-top: none;
+  }
 }

@@ -351,7 +351,7 @@ const Journey = () => {
     const ctx = gsap.context(() => {
       document.querySelectorAll(".timeline-item").forEach((el, i) => {
         gsap.from(el, {
-          scrollTrigger: { trigger: el, start: "top 88%", toggleActions: "play none none reset" },
+          scrollTrigger: { trigger: el, start: "top 88%", once: true },
           y: 50, opacity: 0, duration: 0.75, ease: "power3.out",
         });
       });
