@@ -8,9 +8,13 @@
     box-sizing: border-box;
   }
 
-  html, body, #root {
+  html {
     width: 100%;
-    height: 100%;
+  }
+
+  body, #root {
+    width: 100%;
+    min-height: 100vh;
   }
 
   :root {

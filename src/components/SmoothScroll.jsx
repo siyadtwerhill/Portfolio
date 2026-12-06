@@ -6,12 +6,20 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { setLenis } from "../lib/lenisInstance";
+import { setLenis, getLenis } from "../lib/lenisInstance";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const SmoothScroll = ({ children }) => {
   useEffect(() => {
+    // Destroy any existing instance before creating a new one.
+    // Prevents double-scroll when React mounts this component more than once.
+    const existing = getLenis();
+    if (existing) {
+      existing.destroy();
+      setLenis(null);
+    }
+
     const lenis = new Lenis({
       duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),

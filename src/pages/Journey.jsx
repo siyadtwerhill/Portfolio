@@ -78,7 +78,7 @@ const journey = [
     id: 5,
     step: "05",
     title: "PHP & Laravel",
-    color: "#f472b6",           // pink
+    color: "#f472b6",
     colorClass: "text-pink-400",
     borderClass: "border-pink-400/40",
     bgClass: "bg-pink-400/10",
@@ -94,6 +94,23 @@ const journey = [
   {
     id: 6,
     step: "06",
+    title: "Teaching Web Dev Fundamentals",
+    color: "#fbbf24",           // amber
+    colorClass: "text-amber-400",
+    borderClass: "border-amber-400/40",
+    bgClass: "bg-amber-400/10",
+    dotClass: "bg-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.8)]",
+    lineClass: "from-amber-400/60",
+    tags: ["Teaching", "HTML & CSS", "JavaScript", "Mentoring"],
+    tagClass: "text-amber-400 bg-amber-400/10 border-amber-400/25",
+    description:
+      "Became a teacher of web development fundamentals, guiding beginners through HTML, CSS, and JavaScript. Explaining the basics to others sharpened my own understanding and built the communication skills that make me a better engineer.",
+    side: "right",
+    mockType: "code",
+  },
+  {
+    id: 7,
+    step: "07",
     title: "ProHR — Production HR Platform",
     color: "#22d3ee",           // cyan
     colorClass: "text-cyan-400",
@@ -105,12 +122,29 @@ const journey = [
     tagClass: "text-cyan-400 bg-cyan-400/10 border-cyan-400/25",
     description:
       "Four months building ProHR in production — a multi-tenant HR management system for Myanmar businesses. Worked across approval workflows, geo-fencing, attendance rules, and notification systems, spanning a company-admin panel, mobile employee self-service, and a bilingual public site.",
+    side: "left",               // changed from "right"
+    mockType: "browser",
+  },
+  {
+    id: 8,
+    step: "08",
+    title: "Solvora Retail — Inventory & POS SaaS",
+    color: "#2dd4bf",           // teal
+    colorClass: "text-teal-400",
+    borderClass: "border-teal-400/40",
+    bgClass: "bg-teal-400/10",
+    dotClass: "bg-teal-400 shadow-[0_0_12px_rgba(45,212,191,0.8)]",
+    lineClass: "from-teal-400/60",
+    tags: ["Solvora Retail", "Multi-tenant SaaS", "Laravel", "React", "POS"],
+    tagClass: "text-teal-400 bg-teal-400/10 border-teal-400/25",
+    description:
+      "Took the lessons from ProHR into my own product: Solvora Retail, a multi-tenant inventory and POS platform for small shops. Built with a Laravel API and React frontend, it covers role-based access, subscription plans, stock management, attendance, and a React Native mobile app.",
     side: "right",
     mockType: "browser",
   },
   {
-    id: 7,
-    step: "07",
+    id: 9,
+    step: "09",
     title: "DSA & System Design",
     color: "#a78bfa",           // violet — current
     colorClass: "text-violet-400",

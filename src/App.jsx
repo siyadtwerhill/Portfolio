@@ -8,6 +8,8 @@ import Footer from './components/Footer'
 import Background from './components/Background'
 import Journey from './pages/Journey'
 import EcommerceDetail from './pages/Ecommercedetail'
+import TaskFlowDetails from './pages/TaskFlowDetails'
+import SolveraDetail from "./pages/SolveraDetail";
 import SmoothScroll from '/src/components/SmoothScroll'
 import PageTransition from '/src/components/PageTransition'
 
@@ -30,6 +32,8 @@ function App() {
               <Route path="/projects" element={<Projects />} />
               <Route path='/journey' element={<Journey />}/>
               <Route path='/e-commerce' element={<EcommerceDetail/>}/>
+              <Route path="/taskflow" element={<TaskFlowDetails />} />
+              <Route path="/solvera" element={<SolveraDetail />} />
             </Routes>
           </PageTransition>
           <Footer />

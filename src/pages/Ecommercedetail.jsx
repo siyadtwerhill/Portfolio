@@ -199,7 +199,7 @@ const EcommerceDetail = () => {
   }, []);
 
   return (
-    <div className="text-white min-h-screen">
+    <div className="text-white min-h-screen pt-6">
       {/* HERO */}
       <section ref={heroRef} className="px-5 sm:px-10 md:px-16 lg:px-20 pt-20 pb-12 md:pb-16">
         <div className="max-w-6xl mx-auto">
