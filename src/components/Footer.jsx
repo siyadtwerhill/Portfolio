@@ -3,9 +3,7 @@ import React from "react";
 // Replace the "#" hrefs with your real profile URLs, or delete the entries you don't use.
 const links = [
   { label: "GitHub", href: "https://github.com/siyadtwerhill" },
-  { label: "LinkedIn", href: "#" },
-  { label: "Instagram", href: "#" },
-  { label: "Facebook", href: "#" },
+  { label: "Facebook", href: "https://www.facebook.com/ye.myint.swe.4893/" },
 ];
 
 const Footer = () => {
@@ -34,7 +32,7 @@ const Footer = () => {
               href={link.href}
               target={link.href.startsWith("http") ? "_blank" : undefined}
               rel="noreferrer"
-              className="px-4 py-2 rounded-lg text-sm transition-colors duration-200 hover:border-[var(--brass)] hover:text-[var(--ink)]"
+              className="px-4 py-2 rounded-lg text-sm transition-all duration-200 hover:border-[var(--brass)] hover:text-[var(--ink)] hover:bg-[var(--brass)]/10 hover:scale-[1.04] active:scale-100"
               style={{ border: "1px solid var(--line)", color: "var(--muted)" }}
             >
               {link.label}

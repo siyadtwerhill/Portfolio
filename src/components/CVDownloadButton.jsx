@@ -15,12 +15,18 @@ const CVDownloadButton = ({ className = "", style = {} }) => {
     }, 1500);
   };
 
+  const hoverClass = done
+    ? "hover:bg-emerald-500/15 hover:border-emerald-400/50 hover:text-emerald-300"
+    : loading
+    ? "opacity-70 cursor-wait"
+    : "hover:bg-white/8 hover:border-white/25 hover:text-white hover:scale-[1.03] active:scale-100";
+
   return (
     <a
       href="/Ye_Myint_Swe_CV.pdf"
       download="Ye_Myint_Swe_CV.pdf"
       onClick={handleClick}
-      className={`inline-flex items-center gap-2 font-medium transition-all duration-200 select-none ${className}`}
+      className={`inline-flex items-center gap-2 font-medium transition-all duration-200 select-none ${hoverClass} ${className}`}
       style={style}
     >
       {/* Icon area — spinner / tick / download arrow */}
