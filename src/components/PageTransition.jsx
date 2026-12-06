@@ -18,10 +18,8 @@ const PageTransition = ({ children }) => {
     const content = contentRef.current;
     if (!overlay || !content) return;
 
-    // Scroll through Lenis, not the browser directly — calling
-    // window.scrollTo while Lenis is active leaves Lenis's internal
-    // position out of sync, which is what makes scrolling feel like it
-    // "sticks" partway down the next page.
+    // Scroll through Lenis, not the browser directly, so Lenis's internal
+    // position stays in sync.
     const lenis = getLenis();
     if (lenis) {
       lenis.scrollTo(0, { immediate: true });
@@ -29,12 +27,17 @@ const PageTransition = ({ children }) => {
       window.scrollTo(0, 0);
     }
 
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      gsap.set(overlay, { scaleY: 0 });
+      gsap.set(content, { clearProps: "opacity,transform" });
+      ScrollTrigger.refresh();
+      return;
+    }
+
     const tl = gsap.timeline({
       onComplete: () => {
-        // The new page's content is now in the DOM at full height —
-        // recalculate every ScrollTrigger's start/end against it. Without
-        // this, triggers created a moment too early (before layout
-        // settled) keep the wrong positions for the rest of the page's life.
+        // Recalculate every ScrollTrigger against the new page's final layout.
         ScrollTrigger.refresh();
       },
     });
@@ -49,7 +52,15 @@ const PageTransition = ({ children }) => {
       })
       .to(
         content,
-        { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          ease: "power3.out",
+          // Remove the leftover transform so it doesn't become a containing
+          // block for position: fixed / pinned children.
+          clearProps: "transform",
+        },
         "-=0.3"
       );
 
@@ -60,11 +71,13 @@ const PageTransition = ({ children }) => {
     <>
       <div
         ref={overlayRef}
+        aria-hidden="true"
         style={{
           position: "fixed",
           inset: 0,
           zIndex: 100,
-          background: "#050a18",
+          background: "var(--bg)", // same background as the pages
+          borderBottom: "1px solid var(--brass)", // brass edge as the wipe passes
           pointerEvents: "none",
         }}
       />

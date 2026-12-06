@@ -7,6 +7,7 @@ const NAV_ITEMS = [
   { to: '/about', label: 'About' },
   { to: '/projects', label: 'Projects' },
   { to: '/journey', label: 'Journey' },
+  { to: '/contact', label: 'Contact' },
 ]
 
 const linkClass = ({ isActive }) =>

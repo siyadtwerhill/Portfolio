@@ -1,4 +1,5 @@
 import React, { useLayoutEffect, useRef } from "react"
+import CVDownloadButton from "../components/CVDownloadButton"
 import databaseIcon from "../assets/database.png"
 import javascriptIcon from "../assets/java-script.png"
 import architectIcon from "../assets/3d.png"
@@ -112,21 +113,10 @@ const Hero = () => {
               >
                 See the Work
               </NavLink>
-              <a
-                href="/Ye_Myint_Swe_CV.pdf"
-                download="Ye_Myint_Swe_CV.pdf"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-colors duration-200"
+              <CVDownloadButton
+                className="px-6 py-3 rounded-lg"
                 style={{ border: "1px solid var(--line)", color: "var(--muted)" }}
-                onMouseEnter={e => e.currentTarget.style.color = "var(--ink)"}
-                onMouseLeave={e => e.currentTarget.style.color = "var(--muted)"}
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
-                  <polyline points="7 10 12 15 17 10"/>
-                  <line x1="12" y1="15" x2="12" y2="3"/>
-                </svg>
-                Download CV
-              </a>
+              />
             </div>
           </div>
 

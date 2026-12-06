@@ -1,20 +1,49 @@
-import React from 'react'
+import React from "react";
+
+// Replace the "#" hrefs with your real profile URLs, or delete the entries you don't use.
+const links = [
+  { label: "GitHub", href: "https://github.com/siyadtwerhill" },
+  { label: "LinkedIn", href: "#" },
+  { label: "Instagram", href: "#" },
+  { label: "Facebook", href: "#" },
+];
 
 const Footer = () => {
   return (
-    <footer className="w-full min-h-[20vh] bg-[#020617] flex flex-col md:flex-row items-center py-0 text-white px-8 md:px-6 py-6 lg:px-6 justify-between overflow-hidden">
-      <div className="right-side space-y-2">
-        <h2 className="text-lg md:text-xl text-blue-400 font-medium text-center md:text-left">Portfolio Architecture</h2>
-        <p className="text-gray-400 text-sm md:text-base text-center md:text-left font-light leading-relaxed">© 2024 Ethereal Architect. Built with Laravel & React.</p>
-      </div>
-      <div className="left-side flex gap-4 mt-4 md:mt-0 justify-center md:justify-start">
-        <a href="" className="text-gray-400 text-sm md:text-base font-light leading-relaxed hover:text-blue-400 transition-all duration-300">GitHub</a>
-        <a href="" className="text-gray-400 text-sm md:text-base font-light leading-relaxed hover:text-blue-400 transition-all duration-300">LinkedIn</a>
-        <a href="" className="text-gray-400 text-sm md:text-base font-light leading-relaxed hover:text-blue-400 transition-all duration-300">Instagram</a>
-        <a href="" className="text-gray-400 text-sm md:text-base font-light leading-relaxed hover:text-blue-400 transition-all duration-300">Facebook</a>
+    <footer
+      className="w-full px-6 md:px-16 py-10 mt-16"
+      style={{ borderTop: "1px solid var(--line)" }}
+    >
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center md:items-start justify-between gap-6">
+        <div className="flex flex-col gap-2 text-center md:text-left">
+          <p className="font-mono text-xs tracking-widest" style={{ color: "var(--muted)" }}>
+            — Ye Myint Swe
+          </p>
+          <p className="text-sm md:text-base" style={{ color: "var(--ink)" }}>
+            I build what replaces your spreadsheets.
+          </p>
+          <p className="text-xs md:text-sm" style={{ color: "var(--muted)" }}>
+            © {new Date().getFullYear()} Ye Myint Swe. Built with Laravel & React.
+          </p>
+        </div>
+
+        <nav aria-label="Social links" className="flex flex-wrap justify-center gap-3">
+          {links.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target={link.href.startsWith("http") ? "_blank" : undefined}
+              rel="noreferrer"
+              className="px-4 py-2 rounded-lg text-sm transition-colors duration-200 hover:border-[var(--brass)] hover:text-[var(--ink)]"
+              style={{ border: "1px solid var(--line)", color: "var(--muted)" }}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
       </div>
     </footer>
-  )
-}
+  );
+};
 
-export default Footer
+export default Footer;
